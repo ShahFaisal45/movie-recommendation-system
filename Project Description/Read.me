@@ -1,0 +1,166 @@
+# 🎬 Movie Recommendation System
+
+## Project Overview
+
+This project is a content-based Movie Recommendation System developed using Python and Machine Learning techniques. The system recommends movies based on similarities between movie content such as genres, overview, keywords, cast members, and directors.
+
+The project includes a complete workflow from data collection to deployment.
+
+---
+
+## Features
+
+* Movie data extraction using TMDB API
+* Data quality checks and preprocessing
+* Feature engineering using movie metadata
+* TF-IDF vector embeddings
+* Cosine similarity-based recommendation system
+* Performance evaluation using similarity scores
+* Interactive Streamlit frontend
+* Movie poster visualization
+
+---
+
+## Project Workflow
+
+### 1. Data Collection
+
+Movie data was collected from TMDB API.
+
+Extracted attributes:
+
+* Movie Title
+* Overview
+* Genres
+* Keywords
+* Cast
+* Director
+* Vote Average
+* Popularity
+* Release Date
+* Poster Path
+
+---
+
+### 2. Data Quality
+
+Performed:
+
+* Missing value detection
+* Missing value handling
+* Duplicate removal
+* Data inspection
+
+---
+
+### 3. Feature Engineering
+
+A new feature called **tags** was created by combining:
+
+* Overview
+* Genres
+* Keywords
+* Cast
+* Director
+
+Example:
+
+tags = overview + genres + keywords + cast + director
+
+---
+
+### 4. Vector Embeddings
+
+TF-IDF Vectorizer was used:
+
+* max_features = 5000
+* stop_words = English
+
+Purpose:
+Convert textual movie information into numerical vectors.
+
+---
+
+### 5. Recommendation System
+
+Cosine similarity was used to calculate similarity between movie vectors.
+
+Recommendations are generated based on highest similarity scores.
+
+---
+
+### 6. Performance Evaluation
+
+Evaluation metric:
+
+* Average similarity score
+
+Used to measure recommendation quality.
+
+---
+
+### 7. Frontend Application
+
+Built using Streamlit.
+
+Features:
+
+* Movie dropdown selection
+* Top recommendations
+* Similarity scores
+* Movie posters
+
+---
+
+## Technologies Used
+
+* Python
+* Pandas
+* Scikit-learn
+* Streamlit
+* TMDB API
+* TF-IDF
+* Cosine Similarity
+
+---
+
+## Project Structure
+
+Project/
+
+├── 01_Data_Scraping
+├── 02_Data_Quality
+├── 03_Vector_Embeddings
+├── 04_Recommender_System
+├── 05_Performance_Evaluation
+├── 06_Frontend_Application
+
+---
+
+## How to Run
+
+Install dependencies:
+
+pip install pandas scikit-learn streamlit requests
+
+Run application:
+
+streamlit run "06_Frontend_Application/app.py"  
+
+sometimes wont work on port 8501 try port 8502
+
+---
+
+## Future Improvements
+
+* Deep learning recommendation model
+* Hybrid recommendation system
+* User-based collaborative filtering
+* Sentiment analysis from reviews
+* Deployment on cloud
+
+---
+
+## Author
+
+Shah Faisal
